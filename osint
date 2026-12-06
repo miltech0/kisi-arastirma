@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# osint — kişi/domain/e-posta açık kaynak araştırma sarmalayıcısı
+# Kullanım: ./osint kisi "Ad Soyad" --sehir Adana
+set -euo pipefail
+BURASI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PY="${OSINT_PYTHON:-}"
+if [ -z "$PY" ]; then
+  for aday in "$BURASI/.venv/bin/python" "$BURASI/.venv/Scripts/python.exe" "$BURASI/.v/Scripts/python.exe"; do
+    [ -x "$aday" ] && PY="$aday" && break
+  done
+fi
+[ -z "$PY" ] && PY="python3"
+exec "$PY" "$BURASI/osint.py" "$@"
